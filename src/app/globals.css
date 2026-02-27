@@ -520,6 +520,43 @@ body::before {
   background: var(--nav-bg-solid);
 }
 
+/* ── Language toggle ───────────────────────────── */
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: system-ui, -apple-system, sans-serif;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.lang-toggle:hover {
+  border-color: rgba(96,165,250,0.55);
+  color: var(--accent-blue);
+  transform: scale(1.08);
+}
+
+/* ── RTL layout overrides ──────────────────────── */
+[dir="rtl"] .timeline-list          { border-left: none; border-right: 1px solid rgba(255,255,255,0.1); }
+[dir="rtl"] .timeline-list > li     { padding-left: 0; padding-right: 3rem; }
+[dir="rtl"] .timeline-dot           { left: auto; right: -7px; }
+[dir="rtl"] .back-to-top            { right: auto; left: 2rem; }
+[dir="rtl"] .avatar-ring            { order: -1; }
+[dir="rtl"] .nav-link::after        { left: auto; right: 0; }
+
+/* Flip flex row direction in RTL for hero text+avatar */
+@media (min-width: 768px) {
+  [dir="rtl"] .hero-inner { flex-direction: row-reverse; }
+}
+
 /* ── Theme toggle ──────────────────────────────── */
 .theme-toggle {
   display: flex;

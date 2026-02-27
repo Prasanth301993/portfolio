@@ -2,13 +2,22 @@
 
 import { useState, useEffect } from "react";
 import { ThemeToggle } from "./ThemeToggle";
+import { LanguageToggle } from "./LanguageToggle";
+import { useLanguage } from "./LanguageProvider";
 
-const navItems = ["About", "Skills", "Experience", "Projects", "Contact"];
+const NAV_KEYS = ["about", "skills", "experience", "projects", "contact"] as const;
+
+const navLabels: Record<"en" | "ar", Record<string, string>> = {
+  en: { about: "About", skills: "Skills", experience: "Experience", projects: "Projects", contact: "Contact" },
+  ar: { about: "عني", skills: "مهارات", experience: "خبرات", projects: "مشاريع", contact: "تواصل" },
+};
 
 export function NavBar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
+  const { lang } = useLanguage();
+  const labels = navLabels[lang];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -17,8 +26,8 @@ export function NavBar() {
   }, []);
 
   useEffect(() => {
-    const sections = navItems.map((item) =>
-      document.getElementById(item.toLowerCase())
+    const sections = NAV_KEYS.map((key) =>
+      document.getElementById(key)
     ).filter(Boolean) as HTMLElement[];
 
     const observer = new IntersectionObserver(
@@ -49,21 +58,23 @@ export function NavBar() {
 
         {/* Desktop nav */}
         <ul className="hidden gap-6 sm:flex items-center">
-          {navItems.map((item) => (
-            <li key={item}>
+          {NAV_KEYS.map((key) => (
+            <li key={key}>
               <a
-                href={`#${item.toLowerCase()}`}
-                className={`nav-link${active === item.toLowerCase() ? " nav-link-active" : ""}`}
+                href={`#${key}`}
+                className={`nav-link${active === key ? " nav-link-active" : ""}`}
               >
-                {item}
+                {labels[key]}
               </a>
             </li>
           ))}
+          <li><LanguageToggle /></li>
           <li><ThemeToggle /></li>
         </ul>
 
         {/* Mobile hamburger */}
         <div className="flex items-center gap-2 sm:hidden">
+          <LanguageToggle />
           <ThemeToggle />
           <button
             onClick={() => setOpen((prev) => !prev)}
@@ -97,21 +108,25 @@ export function NavBar() {
         }`}
       >
         <ul className="flex flex-col nav-dropdown px-6 pb-4 pt-2 gap-1">
-          {navItems.map((item) => (
-            <li key={item}>
+          {NAV_KEYS.map((key) => (
+            <li key={key}>
               <a
-                href={`#${item.toLowerCase()}`}
+                href={`#${key}`}
                 onClick={close}
                 className={`block py-2.5 text-sm font-medium transition-colors ${
-                  active === item.toLowerCase()
+                  active === key
                     ? "text-blue-400"
                     : "text-slate-300 hover:text-blue-400"
                 }`}
               >
-                {item}
+                {labels[key]}
               </a>
             </li>
           ))}
+          <li className="flex items-center gap-3 pt-2 border-t border-white/10 mt-1">
+            <LanguageToggle />
+            <ThemeToggle />
+          </li>
         </ul>
       </div>
     </header>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useLanguage } from "./LanguageProvider";
 
 const skillGroups = [
   {
@@ -45,7 +46,36 @@ const skillGroups = [
   },
 ];
 
+const tagCategories = [
+  { tags: ["React", "Next.js", "TypeScript", "JavaScript (ES6+)", "Node.js", "Redux", "React Hooks", "MERN"] },
+  { tags: ["Tailwind CSS", "Material UI", "Ant Design", "Bootstrap", "CSS3 / SASS", "Responsive Design"] },
+  { tags: ["Express", "REST APIs", "MongoDB", "MySQL", "AJAX", "Lodash"] },
+  { tags: ["Azure", "Docker", "Kubernetes", "GCP", "ELK"] },
+  { tags: ["Jest", "Enzyme", "React Testing Library"] },
+  { tags: ["Webpack", "Rollup", "Microbundle", "GIT"] },
+  { tags: ["Angular", "Spring Boot", "JIRA", "Agile"] },
+];
+
+const translations = {
+  en: {
+    overline: "Expertise",
+    heading: "Technical Skills",
+    allTechLabel: "All Technologies",
+    catLabels: ["Core Stack", "UI & Styling", "Backend & Data", "Cloud & DevOps", "Testing", "Build & Tooling", "Workflow"],
+    groupTitles: ["Frontend Development", "UI Libraries & Design", "Backend & APIs", "DevOps & Cloud"],
+  },
+  ar: {
+    overline: "كفاءة",
+    heading: "المهارات التقنية",
+    allTechLabel: "جميع التقنيات",
+    catLabels: ["المكدس الأساسي", "الواجهات والتصميم", "الخلفية والبيانات", "السحابة والعمليات", "الاختبار", "أدوات البناء", "سير العمل"],
+    groupTitles: ["تطوير الواجهات", "مكتبات الواجهة والتصميم", "الخلفية والـ APIs", "DevOps والسحابة"],
+  },
+};
+
 export function Skills() {
+  const { lang } = useLanguage();
+  const tx = translations[lang];
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -72,46 +102,17 @@ export function Skills() {
   return (
     <section ref={sectionRef} id="skills" className="py-20 space-y-12 reveal">
       <div className="text-center space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">Expertise</p>
-        <h2 className="gradient-text text-4xl font-bold sm:text-5xl">Technical Skills</h2>
+        <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">{tx.overline}</p>
+        <h2 className="gradient-text text-4xl font-bold sm:text-5xl">{tx.heading}</h2>
       </div>
 
       {/* ── Unified tech tag cloud ── */}
       <div className="glass-card p-6 space-y-5">
-        <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">All Technologies</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">{tx.allTechLabel}</p>
         <div className="space-y-4">
-          {[
-            {
-              label: "Core Stack",
-              tags: ["React", "Next.js", "TypeScript", "JavaScript (ES6+)", "Node.js", "Redux", "React Hooks", "MERN"],
-            },
-            {
-              label: "UI & Styling",
-              tags: ["Tailwind CSS", "Material UI", "Ant Design", "Bootstrap", "CSS3 / SASS", "Responsive Design"],
-            },
-            {
-              label: "Backend & Data",
-              tags: ["Express", "REST APIs", "MongoDB", "MySQL", "AJAX", "Lodash"],
-            },
-            {
-              label: "Cloud & DevOps",
-              tags: ["Azure", "Docker", "Kubernetes", "GCP", "ELK"],
-            },
-            {
-              label: "Testing",
-              tags: ["Jest", "Enzyme", "React Testing Library"],
-            },
-            {
-              label: "Build & Tooling",
-              tags: ["Webpack", "Rollup", "Microbundle", "GIT"],
-            },
-            {
-              label: "Workflow",
-              tags: ["Angular", "Spring Boot", "JIRA", "Agile"],
-            },
-          ].map(({ label, tags }) => (
-            <div key={label} className="flex flex-wrap items-center gap-2">
-              <span className="w-28 shrink-0 text-xs text-slate-600">{label}</span>
+          {tagCategories.map(({ tags }, i) => (
+            <div key={i} className="flex flex-wrap items-center gap-2">
+              <span className="w-28 shrink-0 text-xs text-slate-600">{tx.catLabels[i]}</span>
               <div className="flex flex-wrap gap-1.5">
                 {tags.map((t) => (
                   <span key={t} className="tag">{t}</span>
@@ -127,7 +128,7 @@ export function Skills() {
         {skillGroups.map((group) => (
           <div key={group.title} className="glass-card p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold text-slate-300">{group.title}</span>
+              <span className="text-sm font-semibold text-slate-300">{tx.groupTitles[skillGroups.indexOf(group)]}</span>
               <span className="text-base">{group.icon}</span>
             </div>
             <div className="space-y-4">

@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 const skillGroups = [
   {
     icon: "🎨",
@@ -42,13 +46,83 @@ const skillGroups = [
 ];
 
 export function Skills() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const bars = section.querySelectorAll<HTMLElement>(".skill-bar");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            bars.forEach((bar) => {
+              bar.style.width = bar.dataset.width ?? "0%";
+            });
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="skills" className="py-20 space-y-12">
+    <section ref={sectionRef} id="skills" className="py-20 space-y-12 reveal">
       <div className="text-center space-y-2">
         <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">Expertise</p>
         <h2 className="gradient-text text-4xl font-bold sm:text-5xl">Technical Skills</h2>
       </div>
 
+      {/* ── Unified tech tag cloud ── */}
+      <div className="glass-card p-6 space-y-5">
+        <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">All Technologies</p>
+        <div className="space-y-4">
+          {[
+            {
+              label: "Core Stack",
+              tags: ["React", "Next.js", "TypeScript", "JavaScript (ES6+)", "Node.js", "Redux", "React Hooks", "MERN"],
+            },
+            {
+              label: "UI & Styling",
+              tags: ["Tailwind CSS", "Material UI", "Ant Design", "Bootstrap", "CSS3 / SASS", "Responsive Design"],
+            },
+            {
+              label: "Backend & Data",
+              tags: ["Express", "REST APIs", "MongoDB", "MySQL", "AJAX", "Lodash"],
+            },
+            {
+              label: "Cloud & DevOps",
+              tags: ["Azure", "Docker", "Kubernetes", "GCP", "ELK"],
+            },
+            {
+              label: "Testing",
+              tags: ["Jest", "Enzyme", "React Testing Library"],
+            },
+            {
+              label: "Build & Tooling",
+              tags: ["Webpack", "Rollup", "Microbundle", "GIT"],
+            },
+            {
+              label: "Workflow",
+              tags: ["Angular", "Spring Boot", "JIRA", "Agile"],
+            },
+          ].map(({ label, tags }) => (
+            <div key={label} className="flex flex-wrap items-center gap-2">
+              <span className="w-28 shrink-0 text-xs text-slate-600">{label}</span>
+              <div className="flex flex-wrap gap-1.5">
+                {tags.map((t) => (
+                  <span key={t} className="tag">{t}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Proficiency bars ── */}
       <div className="grid gap-6 sm:grid-cols-2">
         {skillGroups.map((group) => (
           <div key={group.title} className="glass-card p-6 space-y-5">
@@ -66,7 +140,8 @@ export function Skills() {
                   <div className="h-1.5 w-full rounded-full bg-white/10">
                     <div
                       className="skill-bar h-1.5 rounded-full bg-gradient-to-r from-blue-500 to-violet-500"
-                      style={{ width: `${skill.pct}%` }}
+                      style={{ width: "0%", transition: "width 1.1s cubic-bezier(0.4,0,0.2,1)" }}
+                      data-width={`${skill.pct}%`}
                     />
                   </div>
                 </div>
@@ -75,12 +150,7 @@ export function Skills() {
           </div>
         ))}
       </div>
-
-      <div className="flex flex-wrap gap-2">
-        {["Jest","Enzyme","React Testing Library","AJAX","Lodash","Webpack","Rollup","Microbundle","Angular","Spring Boot","ELK","GIT","JIRA","Agile"].map((t) => (
-          <span key={t} className="tag">{t}</span>
-        ))}
-      </div>
     </section>
   );
 }
+

@@ -75,7 +75,7 @@ const roles = [
 
 export function Experience() {
   return (
-    <section id="experience" className="py-20 space-y-12">
+    <section id="experience" className="py-20 space-y-12 reveal">
       <div className="text-center space-y-2">
         <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">Career</p>
         <h2 className="gradient-text text-4xl font-bold sm:text-5xl">Work Experience</h2>

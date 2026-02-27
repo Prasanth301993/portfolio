@@ -5,14 +5,14 @@ const yearsExp = Math.floor(
 
 const stats = [
   { value: `${yearsExp}+`, label: "Years Experience" },
-  { value: "10+",          label: "Projects Delivered" },
-  { value: "4",            label: "Companies" },
-  { value: "1",            label: "Award Won" },
+  { value: "15+",          label: "Projects Delivered" },
+  { value: "5",            label: "Companies" },
+  { value: "🏆",           label: "Best Dev Award" },
 ];
 
 export function About() {
   return (
-    <section id="about" className="py-20 space-y-12">
+    <section id="about" className="py-20 space-y-12 reveal">
       <div className="text-center space-y-2">
         <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">About Me</p>
         <h2 className="gradient-text text-4xl font-bold sm:text-5xl">Who I Am</h2>
